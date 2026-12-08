@@ -134,24 +134,26 @@ describe("可驗證解讀", () => {
     expect(reading.classical[0]).toContain("群龍无首");
   });
 
-  it("三段式輸出固定包含原文、卦意白話與提問結論", () => {
+  it("固定輸出包含提問結論、卦象、白話、建議與經文依據", () => {
     const result = realResult();
     const conclusion = deriveRuleConclusion("我該不該接受這份工作？", result);
     const text = renderThreePartAnalysis(result, conclusion);
     expect(text).toContain("經文原文");
-    expect(text).toContain("本卦卦象");
-    expect(text).toContain("本卦卦意");
-    expect(text).toContain("變化趨勢");
-    expect(text).toContain("針對你的提問");
-    expect(text).toContain("判斷依據");
-    expect(text).toContain("建議策略");
-    expect(text).toContain("判讀規則");
+    expect(text).toContain("先說結論");
+    expect(text).toContain("我該不該接受這份工作？");
+    expect(text).toContain("你的卦象");
+    expect(text).toContain("本卦（你現在的處境）");
+    expect(text).toContain("之卦（變化後的趨勢）");
+    expect(text).toContain("白話解讀");
+    expect(text).toContain("建議怎麼做");
+    expect(text).toContain("為什麼這樣判讀");
   });
 
   it("有 LLM 具體解釋時，結論段落帶入白話而非只有方向模板", () => {
     const result = realResult();
     const conclusion = deriveRuleConclusion("我該不該接受這份工作？", result);
     const llm = {
+      verdict: "",
       explanation: "這份工作的卦象具體解釋內容。",
       basis: "依爻辭某句判讀的具體理由。",
       advice: "針對接受工作的具體可執行建議。",
